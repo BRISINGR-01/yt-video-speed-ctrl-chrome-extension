@@ -23,18 +23,19 @@ window.addEventListener(
 					setSpeed(1);
 					toggleSpeedMenu();
 					break;
+
 				case "ArrowRight":
 					increaseSpeed();
 					e.preventDefault();
 					e.stopPropagation();
-
 					break;
+
 				case "ArrowLeft":
 					decreaseSpeed();
 					e.preventDefault();
 					e.stopPropagation();
-
 					break;
+
 				default:
 					const val = parseFloat(e.key);
 
@@ -189,29 +190,20 @@ function setSpeed(n) {
 
 function increaseSpeed() {
 	let n = parseFloat(slider.value);
-	console.log(n);
 	if (n >= 10) return;
 
-	n += n >= 1 ? 1 : 0.1;
+	n += n < 0.5 ? 0.1 : n < 3 ? 0.5 : 1;
 	n = Math.round(n * 10) / 10;
 
-	speedValue.innerText = n + "x";
-	slider.value = n;
-	for (const element of [...document.querySelectorAll("video")]) {
-		element.playbackRate = n;
-	}
+	setSpeed(n);
 }
 
 function decreaseSpeed() {
 	let n = parseFloat(slider.value);
 	if (n <= 0) return;
 
-	n -= n > 1 ? 1 : 0.1;
+	n -= n <= 0.5 ? 0.1 : n <= 3 ? 0.5 : 1;
 	n = Math.round(n * 10) / 10;
 
-	speedValue.innerText = n + "x";
-	slider.value = n;
-	for (const element of [...document.querySelectorAll("video")]) {
-		element.playbackRate = n;
-	}
+	setSpeed(n);
 }
