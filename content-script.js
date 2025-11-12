@@ -17,6 +17,8 @@ window.addEventListener(
 			switch (e.key) {
 				case "Escape":
 					toggleSpeedMenu();
+					e.preventDefault();
+					e.stopPropagation();
 					break;
 
 				case "r":
